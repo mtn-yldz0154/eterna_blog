@@ -1,0 +1,1400 @@
+{
+	"info": {
+		"_postman_id": "eterna-laravel-api",
+		"name": "Eterna Laravel API",
+		"description": "Eterna Laravel Blog Platform API Collection",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "Register",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/x-www-form-urlencoded"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "name",
+									"value": "John",
+									"type": "text"
+								},
+								{
+									"key": "lastName",
+									"value": "Doe",
+									"type": "text"
+								},
+								{
+									"key": "email",
+									"value": "john.doe@example.com",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "password123",
+									"type": "text"
+								},
+								{
+									"key": "phone",
+									"value": "+905551234567",
+									"type": "text"
+								},
+								{
+									"key": "userType",
+									"value": "user",
+									"type": "text"
+								},
+								{
+									"key": "password_confirmation",
+									"value": "password123",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/auth/register",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "auth", "register"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"emailOrPhone\": \"john.doe@example.com\",\n    \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/auth/login",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "auth", "login"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Send Verification Code",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"userToken\": \"user-token-here\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/auth/send-verification-code",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "auth", "send-verification-code"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Verify Email",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"userToken\": \"user-token-here\",\n    \"code\": \"123456\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/auth/verify-email",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "auth", "verify-email"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Logout",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/auth/logout",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "auth", "logout"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Current User",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/auth/me",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "auth", "me"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Profile",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"John Updated\",\n    \"lastName\": \"Doe Updated\",\n    \"email\": \"john.updated@example.com\",\n    \"phone\": \"+905559876543\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/auth/profile",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "auth", "profile"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Profile Picture",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "pp",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/auth/profile/picture",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "auth", "profile", "picture"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Blogs",
+			"item": [
+				{
+					"name": "Get Published Blogs",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/blogs",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "blogs"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Blog by Slug",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/blog/slug/:blogSlug",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "blog", "slug", ":blogSlug"],
+							"variable": [
+								{
+									"key": "blogSlug",
+									"value": "example-blog-slug"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Blog",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "blogTitle",
+									"value": "My New Blog Post",
+									"type": "text"
+								},
+								{
+									"key": "blogContent",
+									"value": "This is the content of my blog post...",
+									"type": "text"
+								},
+								{
+									"key": "blogSlug",
+									"value": "my-new-blog-post",
+									"type": "text"
+								},
+								{
+									"key": "blogImage",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "categories[]",
+									"value": "category-token-1",
+									"type": "text"
+								},
+								{
+									"key": "categories[]",
+									"value": "category-token-2",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/blog/create",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "blog", "create"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get My Blogs",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/blog/my-blogs",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "blog", "my-blogs"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Categories",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/blog/categories",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "blog", "categories"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Blog by Token",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/blog/:blogToken",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "blog", ":blogToken"],
+							"variable": [
+								{
+									"key": "blogToken",
+									"value": "blog-token-here"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Blog",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "_method",
+									"value": "PUT",
+									"type": "text"
+								},
+								{
+									"key": "blogTitle",
+									"value": "Updated Blog Title",
+									"type": "text"
+								},
+								{
+									"key": "blogContent",
+									"value": "Updated content...",
+									"type": "text"
+								},
+								{
+									"key": "blogSlug",
+									"value": "updated-blog-slug",
+									"type": "text"
+								},
+								{
+									"key": "blogImage",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "categories[0]",
+									"value": "category-token-1",
+									"type": "text"
+								},
+								{
+									"key": "categories[1]",
+									"value": "category-token-2",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/blog/:blogToken",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "blog", ":blogToken"],
+							"variable": [
+								{
+									"key": "blogToken",
+									"value": "blog-token-here"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Blog",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/blog/:blogToken",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "blog", ":blogToken"],
+							"variable": [
+								{
+									"key": "blogToken",
+									"value": "blog-token-here"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Publish Blog",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/blog/:blogToken/publish",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "blog", ":blogToken", "publish"],
+							"variable": [
+								{
+									"key": "blogToken",
+									"value": "blog-token-here"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Unpublish Blog",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/blog/:blogToken/unpublish",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "blog", ":blogToken", "unpublish"],
+							"variable": [
+								{
+									"key": "blogToken",
+									"value": "blog-token-here"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Blog Comments",
+			"item": [
+				{
+					"name": "Create Comment",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"commentContent\": \"This is a great blog post!\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/blog-comments/:blogToken",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "blog-comments", ":blogToken"],
+							"variable": [
+								{
+									"key": "blogToken",
+									"value": "blog-token-here"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Comments",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/blog-comments/:blogToken",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "blog-comments", ":blogToken"],
+							"variable": [
+								{
+									"key": "blogToken",
+									"value": "blog-token-here"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Comment",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/blog-comments/:commentToken",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "blog-comments", ":commentToken"],
+							"variable": [
+								{
+									"key": "commentToken",
+									"value": "comment-token-here"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Notifications",
+			"item": [
+				{
+					"name": "Get Notifications",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/notifications",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "notifications"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Unread Count",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/notifications/unread-count",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "notifications", "unread-count"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Mark as Read",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/notifications/:notificationToken/read",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "notifications", ":notificationToken", "read"],
+							"variable": [
+								{
+									"key": "notificationToken",
+									"value": "notification-token-here"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Notification",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/notifications/:notificationToken",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "notifications", ":notificationToken"],
+							"variable": [
+								{
+									"key": "notificationToken",
+									"value": "notification-token-here"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Admin",
+			"item": [
+				{
+					"name": "Dashboard Stats",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/admin/dashboard/stats",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "admin", "dashboard", "stats"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Users",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/admin/users",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "admin", "users"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete User",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/admin/users/:userToken",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "admin", "users", ":userToken"],
+							"variable": [
+								{
+									"key": "userToken",
+									"value": "user-token-here"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Writers",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/admin/writers",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "admin", "writers"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Approve Writer",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/admin/writers/:userToken/approve",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "admin", "writers", ":userToken", "approve"],
+							"variable": [
+								{
+									"key": "userToken",
+									"value": "user-token-here"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Deactivate Writer",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/admin/writers/:userToken/deactivate",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "admin", "writers", ":userToken", "deactivate"],
+							"variable": [
+								{
+									"key": "userToken",
+									"value": "user-token-here"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Writer",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/admin/writers/:userToken",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "admin", "writers", ":userToken"],
+							"variable": [
+								{
+									"key": "userToken",
+									"value": "user-token-here"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Reject Writer",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/admin/writers/:userToken/reject",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "admin", "writers", ":userToken", "reject"],
+							"variable": [
+								{
+									"key": "userToken",
+									"value": "user-token-here"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Blogs",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/admin/blogs",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "admin", "blogs"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Blog",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/admin/blogs/:blogToken",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "admin", "blogs", ":blogToken"],
+							"variable": [
+								{
+									"key": "blogToken",
+									"value": "blog-token-here"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Blog",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"blogTitle\": \"Updated Title\",\n    \"blogContent\": \"Updated Content\",\n    \"blogSlug\": \"updated-slug\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/admin/blogs/:blogToken",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "admin", "blogs", ":blogToken"],
+							"variable": [
+								{
+									"key": "blogToken",
+									"value": "blog-token-here"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Blog",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/admin/blogs/:blogToken",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "admin", "blogs", ":blogToken"],
+							"variable": [
+								{
+									"key": "blogToken",
+									"value": "blog-token-here"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Comment Status",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"status\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/admin/comments/:commentToken/status",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "admin", "comments", ":commentToken", "status"],
+							"variable": [
+								{
+									"key": "commentToken",
+									"value": "comment-token-here"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Comment",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/admin/comments/:commentToken",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "admin", "comments", ":commentToken"],
+							"variable": [
+								{
+									"key": "commentToken",
+									"value": "comment-token-here"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Categories",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/admin/categories",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "admin", "categories"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Category",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"categoryName\": \"New Category\",\n    \"categoryDescription\": \"Category Description\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/admin/categories",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "admin", "categories"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Category",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"categoryName\": \"Updated Category\",\n    \"categoryDescription\": \"Updated Description\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/admin/categories/:categoryToken",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "admin", "categories", ":categoryToken"],
+							"variable": [
+								{
+									"key": "categoryToken",
+									"value": "category-token-here"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Category",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/admin/categories/:categoryToken",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "admin", "categories", ":categoryToken"],
+							"variable": [
+								{
+									"key": "categoryToken",
+									"value": "category-token-here"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Deactivate Category",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/admin/categories/:categoryToken/deactivate",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "admin", "categories", ":categoryToken", "deactivate"],
+							"variable": [
+								{
+									"key": "categoryToken",
+									"value": "category-token-here"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Activate Category",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/admin/categories/:categoryToken/activate",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "admin", "categories", ":categoryToken", "activate"],
+							"variable": [
+								{
+									"key": "categoryToken",
+									"value": "category-token-here"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Broadcasting",
+			"item": [
+				{
+					"name": "Broadcasting Auth",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"socket_id\": \"123.456\",\n    \"channel_name\": \"private-user.user-token-here\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/broadcasting/auth",
+							"host": ["{{base_url}}"],
+							"path": ["api", "broadcasting", "auth"]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://127.0.0.1:8000",
+			"type": "string"
+		},
+		{
+			"key": "auth_token",
+			"value": "",
+			"type": "string"
+		}
+	]
+}
+
